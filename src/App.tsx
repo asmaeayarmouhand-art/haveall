@@ -601,8 +601,8 @@ export default function App() {
         {/* Background Image with Parallax-like effect */}
         <motion.div style={{ scale }} className="absolute inset-0 z-0">
           <img 
-            src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&q=80&w=2000" 
-            alt="Mecánico trabajando en motor" 
+            src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&q=80&w=2000" 
+            alt="Taller de mecánica profesional" 
             className="w-full h-full object-cover opacity-50"
             referrerPolicy="no-referrer"
             loading="eager"
@@ -616,41 +616,84 @@ export default function App() {
             initial={{ opacity: 0, x: -50 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
-            className="max-w-4xl"
+            className="max-w-5xl"
           >
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-accent/10 border border-brand-accent/20 text-brand-accent text-sm font-bold uppercase tracking-widest mb-8"
-            >
-              <span className="w-2 h-2 rounded-full bg-brand-accent animate-pulse" />
-              {t('hero.disponible')}
-            </motion.div>
-            <h1 className="text-5xl md:text-7xl lg:text-8xl font-display font-bold leading-[1.1] mb-8 tracking-tight">
-              {t('hero.titulo')} <br />
-              <span className="text-brand-accent italic">{t('hero.subtitulo')}</span>
-            </h1>
-            <p className="text-lg md:text-xl lg:text-2xl text-gray-300 mb-12 leading-relaxed max-w-2xl font-medium">
-              {t('hero.descripcion')}
-            </p>
-            <div className="flex flex-col sm:flex-row gap-6 relative z-20">
-              <motion.a 
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                href="#contacto" 
-                className="px-10 py-5 bg-brand-accent text-white font-bold rounded-2xl flex items-center justify-center gap-3 shadow-[0_20px_40px_rgba(56,189,248,0.3)] hover:shadow-[0_25px_50px_rgba(56,189,248,0.4)] transition-all"
-              >
-                {t('hero.cta_ahora')} <ChevronRight size={24} />
-              </motion.a>
-              <motion.a 
-                whileHover={{ scale: 1.05, backgroundColor: "rgba(255,255,255,0.15)" }}
-                whileTap={{ scale: 0.95 }}
-                href="#contacto" 
-                className="px-10 py-5 bg-white/10 backdrop-blur-xl border border-white/10 text-white font-bold rounded-2xl flex items-center justify-center gap-3 transition-all"
-              >
-                <Phone size={24} /> {t('hero.cta_llamar')}
-              </motion.a>
+            <div className="flex flex-col gap-12">
+              <div className="space-y-6">
+                <motion.div 
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.2 }}
+                  className="inline-flex items-center gap-3 px-5 py-2.5 rounded-full bg-brand-accent/10 border border-brand-accent/20 text-brand-accent text-xs font-bold uppercase tracking-[0.3em] mb-4 backdrop-blur-md"
+                >
+                  <span className="relative flex h-2 w-2">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-accent opacity-75"></span>
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-brand-accent"></span>
+                  </span>
+                  {t('hero.disponible')}
+                </motion.div>
+                
+                <h1 className="text-5xl md:text-7xl lg:text-8xl font-display font-bold leading-[0.95] tracking-tighter text-white">
+                  {t('hero.titulo')} <br />
+                  <span className="text-brand-accent italic relative inline-block">
+                    {t('hero.subtitulo')}
+                    <motion.div 
+                      initial={{ width: 0 }}
+                      animate={{ width: '100%' }}
+                      transition={{ delay: 1, duration: 1 }}
+                      className="absolute -bottom-2 left-0 h-2 bg-brand-accent/30 -skew-x-12"
+                    />
+                  </span>
+                </h1>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-end">
+                <p className="text-xl md:text-2xl text-gray-400 leading-relaxed font-medium border-l-4 border-brand-accent/40 pl-8">
+                  {t('hero.descripcion')}
+                </p>
+                
+                <div className="flex flex-col sm:flex-row gap-4 relative z-20">
+                  <motion.a 
+                    whileHover={{ scale: 1.02, x: 5 }}
+                    whileTap={{ scale: 0.98 }}
+                    href="#contacto" 
+                    className="group px-8 py-5 bg-brand-accent text-white font-bold rounded-xl flex items-center justify-center gap-4 shadow-[0_20px_40px_rgba(56,189,248,0.2)] hover:shadow-[0_25px_50px_rgba(56,189,248,0.4)] transition-all overflow-hidden relative"
+                  >
+                    <span className="relative z-10">{t('hero.cta_ahora')}</span>
+                    <ArrowRight size={20} className="relative z-10 group-hover:translate-x-1 transition-transform" />
+                    <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
+                  </motion.a>
+                  
+                  <motion.a 
+                    whileHover={{ scale: 1.02, backgroundColor: "rgba(255,255,255,0.1)" }}
+                    whileTap={{ scale: 0.98 }}
+                    href="#contacto" 
+                    className="px-8 py-5 bg-white/5 backdrop-blur-xl border border-white/10 text-white font-bold rounded-xl flex items-center justify-center gap-4 transition-all hover:border-white/30"
+                  >
+                    <Phone size={20} className="text-brand-accent" />
+                    <span>{t('hero.cta_llamar')}</span>
+                  </motion.a>
+                </div>
+              </div>
+
+              <div className="pt-12 border-t border-white/5 flex flex-wrap gap-12">
+                {[
+                  { label: 'Response Time', value: '< 60min' },
+                  { label: 'Success Rate', value: '99.8%' },
+                  { label: 'Certified Techs', value: '24/7' }
+                ].map((stat, i) => (
+                  <motion.div 
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ delay: 1.2 + (i * 0.1) }}
+                    key={stat.label} 
+                    className="flex flex-col gap-1"
+                  >
+                    <span className="text-[10px] uppercase tracking-widest text-gray-600 font-mono font-bold">{stat.label}</span>
+                    <span className="text-xl font-display font-bold text-white tracking-tight">{stat.value}</span>
+                  </motion.div>
+                ))}
+              </div>
             </div>
           </motion.div>
         </div>
@@ -680,7 +723,7 @@ export default function App() {
             >
               <div className="aspect-[4/5] rounded-[40px] overflow-hidden shadow-2xl">
                 <img 
-                  src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&q=80&w=1000" 
+                  src="https://images.unsplash.com/photo-1530046339160-ce3e5b0c7a2f?auto=format&fit=crop&q=80&w=1000" 
                   alt="Taller de reparación de coches profesional" 
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                   referrerPolicy="no-referrer"
