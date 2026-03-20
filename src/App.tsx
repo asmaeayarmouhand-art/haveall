@@ -24,7 +24,9 @@ import {
   ChevronRight,
   ArrowRight,
   Star,
-  Globe
+  Globe,
+  UserPlus,
+  LogIn
 } from 'lucide-react';
 import { motion, AnimatePresence, useScroll, useTransform } from 'motion/react';
 import { useTranslation } from 'react-i18next';
@@ -55,7 +57,7 @@ const LanguageSwitcher = () => {
 
   return (
     <div className="flex gap-1.5 mt-2 justify-center md:justify-end">
-      {['es', 'en'].map((lng) => (
+      {['es', 'en', 'ar'].map((lng) => (
         <button
           key={lng}
           onClick={() => changeLanguage(lng)}
@@ -72,7 +74,131 @@ const LanguageSwitcher = () => {
   );
 };
 
-const Navbar = () => {
+const SignUpModal = ({ isOpen, onClose }: { isOpen: boolean, onClose: () => void }) => {
+  const { t } = useTranslation();
+  const [isLogin, setIsLogin] = useState(false);
+  const [formData, setFormData] = useState({ name: '', email: '', password: '' });
+  const [loading, setLoading] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoading(true);
+    
+    try {
+      const endpoint = isLogin ? '/api/login' : '/api/register';
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await response.json();
+      if (data.success) {
+        alert(data.message);
+        onClose();
+      } else {
+        alert('Error: ' + data.message);
+      }
+    } catch (error) {
+      console.error('Auth error:', error);
+      alert(t('auth.error'));
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <AnimatePresence>
+      {isOpen && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
+          <motion.div 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={onClose}
+            className="absolute inset-0 bg-brand-dark/80 backdrop-blur-sm"
+          />
+          <motion.div 
+            initial={{ opacity: 0, scale: 0.9, y: 20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.9, y: 20 }}
+            className="relative w-full max-w-md glass-card p-8 md:p-12 overflow-hidden"
+          >
+            <button onClick={onClose} className="absolute top-6 right-6 text-gray-400 hover:text-white transition-colors">
+              <X size={24} />
+            </button>
+
+            <div className="mb-8 text-center">
+              <div className="w-16 h-16 rounded-2xl bg-brand-accent/10 flex items-center justify-center text-brand-accent mx-auto mb-6">
+                {isLogin ? <LogIn size={32} /> : <UserPlus size={32} />}
+              </div>
+              <h2 className="text-3xl font-display font-bold text-white mb-2">
+                {isLogin ? t('auth.login') : t('auth.signup')}
+              </h2>
+              <p className="text-gray-400 text-sm">
+                {isLogin ? t('auth.dont_have_account') : t('auth.already_have_account')}
+                <button 
+                  onClick={() => setIsLogin(!isLogin)}
+                  className="ml-2 text-brand-accent font-bold hover:underline"
+                >
+                  {isLogin ? t('auth.signup') : t('auth.login')}
+                </button>
+              </p>
+            </div>
+
+            <form onSubmit={handleSubmit} className="space-y-6">
+              {!isLogin && (
+                <div className="space-y-2">
+                  <label className="text-xs font-bold uppercase tracking-widest text-gray-500 ml-1">{t('auth.name')}</label>
+                  <input 
+                    required
+                    type="text"
+                    value={formData.name}
+                    onChange={(e) => setFormData({...formData, name: e.target.value})}
+                    placeholder={t('auth.name')}
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-5 py-4 text-white placeholder:text-gray-600 focus:border-brand-accent/50 focus:bg-brand-accent/5 outline-none transition-all"
+                  />
+                </div>
+              )}
+              <div className="space-y-2">
+                <label className="text-xs font-bold uppercase tracking-widest text-gray-500 ml-1">{t('auth.email')}</label>
+                <input 
+                  required
+                  type="email"
+                  value={formData.email}
+                  onChange={(e) => setFormData({...formData, email: e.target.value})}
+                  placeholder="email@example.com"
+                  className="w-full bg-white/5 border border-white/10 rounded-xl px-5 py-4 text-white placeholder:text-gray-600 focus:border-brand-accent/50 focus:bg-brand-accent/5 outline-none transition-all"
+                />
+              </div>
+              <div className="space-y-2">
+                <label className="text-xs font-bold uppercase tracking-widest text-gray-500 ml-1">{t('auth.password')}</label>
+                <input 
+                  required
+                  type="password"
+                  value={formData.password}
+                  onChange={(e) => setFormData({...formData, password: e.target.value})}
+                  placeholder="••••••••"
+                  className="w-full bg-white/5 border border-white/10 rounded-xl px-5 py-4 text-white placeholder:text-gray-600 focus:border-brand-accent/50 focus:bg-brand-accent/5 outline-none transition-all"
+                />
+              </div>
+
+              <button 
+                disabled={loading}
+                type="submit"
+                className="w-full py-5 bg-brand-accent text-white font-bold rounded-xl shadow-[0_20px_40px_rgba(56,189,248,0.2)] hover:shadow-[0_25px_50px_rgba(56,189,248,0.4)] transition-all active:scale-95 disabled:opacity-50 disabled:scale-100"
+              >
+                {loading ? '...' : (isLogin ? t('auth.login') : t('auth.submit'))}
+              </button>
+            </form>
+          </motion.div>
+        </div>
+      )}
+    </AnimatePresence>
+  );
+};
+
+const Navbar = ({ onOpenAuth }: { onOpenAuth: () => void }) => {
   const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -121,14 +247,23 @@ const Navbar = () => {
               </motion.a>
             ))}
             <div className="flex flex-col items-end">
-              <motion.a 
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                href="#contacto" 
-                className="px-6 py-3 bg-brand-accent text-white text-sm font-bold rounded-full hover:shadow-[0_0_20px_rgba(56,189,248,0.4)] transition-all active:scale-95"
-              >
-                {t('nav.solicitar')}
-              </motion.a>
+              <div className="flex items-center gap-4">
+                <button 
+                  onClick={onOpenAuth}
+                  className="text-sm font-bold text-white hover:text-brand-accent transition-colors flex items-center gap-2"
+                >
+                  <UserPlus size={18} />
+                  {t('auth.signup')}
+                </button>
+                <motion.a 
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  href="#contacto" 
+                  className="px-6 py-3 bg-brand-accent text-white text-sm font-bold rounded-full hover:shadow-[0_0_20px_rgba(56,189,248,0.4)] transition-all active:scale-95"
+                >
+                  {t('nav.solicitar')}
+                </motion.a>
+              </div>
               <LanguageSwitcher />
             </div>
           </div>
@@ -160,6 +295,16 @@ const Navbar = () => {
               <button onClick={() => setIsOpen(false)} className="p-2 text-gray-400"><X size={32} /></button>
             </div>
             <div className="space-y-6">
+              <button 
+                onClick={() => {
+                  setIsOpen(false);
+                  onOpenAuth();
+                }}
+                className="flex items-center gap-4 text-4xl font-display font-bold text-brand-accent hover:text-white transition-colors"
+              >
+                <UserPlus size={32} />
+                {t('auth.signup')}
+              </button>
               {navLinks.map((link) => (
                 <a
                   key={link.name}
@@ -199,7 +344,7 @@ const ServiceCard = ({ icon: Icon, title, description }: { icon: any, title: str
     <h3 className="text-2xl font-bold mb-4 font-display group-hover:text-brand-accent transition-colors">{title}</h3>
     <p className="text-gray-400 text-base leading-relaxed">{description}</p>
     <div className="mt-8 flex items-center gap-2 text-brand-accent font-bold text-sm opacity-0 group-hover:opacity-100 transition-opacity">
-      Saber más <ArrowRight size={16} />
+      {useTranslation().t('servicios.saber_mas')} <ArrowRight size={16} />
     </div>
   </motion.div>
 );
@@ -223,6 +368,7 @@ export default function App() {
   const [showPrivacy, setShowPrivacy] = useState(false);
   const [showLegal, setShowLegal] = useState(false);
   const [showCookies, setShowCookies] = useState(false);
+  const [isAuthOpen, setIsAuthOpen] = useState(false);
   const { scrollYProgress } = useScroll();
   const scale = useTransform(scrollYProgress, [0, 0.1], [1, 0.95]);
 
@@ -594,7 +740,8 @@ export default function App() {
 
   return (
     <div className="min-h-screen selection:bg-brand-accent selection:text-white">
-      <Navbar />
+      <Navbar onOpenAuth={() => setIsAuthOpen(true)} />
+      <SignUpModal isOpen={isAuthOpen} onClose={() => setIsAuthOpen(false)} />
 
       {/* 1. HERO SECTION */}
       <section id="inicio" className="relative min-h-screen flex items-center pt-32 pb-20 overflow-hidden">
@@ -751,7 +898,7 @@ export default function App() {
             >
               <div className="absolute -top-12 left-0 flex items-center gap-4">
                 <div className="w-12 h-px bg-brand-accent/30" />
-                <span className="text-[10px] uppercase tracking-[0.2em] font-mono text-brand-accent/60">Technical Specifications</span>
+                <span className="text-[10px] uppercase tracking-[0.2em] font-mono text-brand-accent/60">{t('about.tech_specs')}</span>
               </div>
 
               <h2 className="text-5xl md:text-6xl font-display font-bold mb-10 leading-tight">
@@ -795,7 +942,7 @@ export default function App() {
               <div className="mt-12 pt-8 border-t border-white/5 flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <div className="w-2 h-2 rounded-full bg-brand-accent animate-pulse" />
-                  <span className="text-[10px] font-mono text-gray-500 uppercase tracking-widest">System Status: Operational</span>
+                  <span className="text-[10px] font-mono text-gray-500 uppercase tracking-widest">{t('about.system_status')}</span>
                 </div>
                 <div className="text-[10px] font-mono text-gray-600">
                   VER: 2.5.0-PRO

@@ -35,7 +35,9 @@ const resources = {
           diagnosis: 'Diagnosis electrónica',
           garantia: 'Garantía por escrito',
           precios: 'Precios cerrados'
-        }
+        },
+        tech_specs: 'Especificaciones Técnicas',
+        system_status: 'Estado del Sistema: Operativo'
       },
       servicios: {
         titulo: 'Nuestros Servicios',
@@ -132,6 +134,18 @@ const resources = {
         ubicacion: 'Servicio móvil en toda la Comunidad de Barcelona y provincias limítrofes.',
         disponible: 'Disponible 24 horas / 365 días'
       },
+      auth: {
+        login: 'Iniciar Sesión',
+        signup: 'Crear Cuenta',
+        email: 'Correo Electrónico',
+        password: 'Contraseña',
+        name: 'Nombre Completo',
+        submit: 'Registrarse',
+        already_have_account: '¿Ya tienes cuenta?',
+        dont_have_account: '¿No tienes cuenta?',
+        success: 'Cuenta creada con éxito. Revisa tu correo.',
+        error: 'Error al crear la cuenta.'
+      },
       common: {
         volver: 'Volver al Inicio'
       },
@@ -172,7 +186,9 @@ const resources = {
           diagnosis: 'Electronic diagnosis',
           garantia: 'Written guarantee',
           precios: 'Fixed prices'
-        }
+        },
+        tech_specs: 'Technical Specifications',
+        system_status: 'System Status: Operational'
       },
       servicios: {
         titulo: 'Our Services',
@@ -269,11 +285,58 @@ const resources = {
         ubicacion: 'Mobile service in the entire Community of Barcelona and surrounding provinces.',
         disponible: 'Available 24 hours / 365 days'
       },
+      auth: {
+        login: 'Login',
+        signup: 'Sign Up',
+        email: 'Email',
+        password: 'Password',
+        name: 'Full Name',
+        submit: 'Register',
+        already_have_account: 'Already have an account?',
+        dont_have_account: 'Don\'t have an account?',
+        success: 'Account created successfully. Check your email.',
+        error: 'Error creating account.'
+      },
       common: {
         volver: 'Back to Home'
       },
       privacy: {
         intro: 'In accordance with the provisions of Regulation (EU) 2016/679 of the European Parliament and of the Council of April 27, 2016 (GDPR) and Organic Law 3/2018, on the Protection of Personal Data and guarantee of digital rights (LOPDGDD), users of the website are informed of the following privacy policy regarding the processing of personal data.'
+      }
+    }
+  },
+  ar: {
+    translation: {
+      nav: {
+        inicio: 'الرئيسية',
+        sobre: 'من نحن',
+        servicios: 'خدماتنا',
+        como: 'كيف نعمل',
+        contacto: 'اتصل بنا',
+        solicitar: 'طلب خدمة'
+      },
+      hero: {
+        disponible: 'الخدمة متوفرة 24 ساعة',
+        titulo: 'ورشتنا',
+        subtitulo: 'من أجلك',
+        descripcion: 'ميكانيكا احترافية متنقلة للسيارات والشاحنات والجرارات. نصل إليك أينما كنت في أقل من 60 دقيقة.',
+        cta_ahora: 'اطلب الخدمة الآن',
+        cta_llamar: 'اتصال مباشر'
+      },
+      auth: {
+        login: 'تسجيل الدخول',
+        signup: 'فتح حساب',
+        email: 'البريد الإلكتروني',
+        password: 'كلمة المرور',
+        name: 'الاسم الكامل',
+        submit: 'تسجيل',
+        already_have_account: 'لديك حساب بالفعل؟',
+        dont_have_account: 'ليس لديك حساب؟',
+        success: 'تم إنشاء الحساب بنجاح. تحقق من بريدك الإلكتروني.',
+        error: 'خطأ في إنشاء الحساب.'
+      },
+      common: {
+        volver: 'العودة للرئيسية'
       }
     }
   }
